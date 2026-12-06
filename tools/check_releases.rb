@@ -279,6 +279,13 @@ with_deploy_key do
   if added.any?
     commit("Add Ruby #{added.join(', ')}", RUBIES_PATH, CHANGELOG_PATH)
     push
+
+    message = "Added Ruby #{added.join(', ')} to Grubruby, it ships in the next release"
+    if dry_run?
+      $logger.info "DRY_RUN: would notify \"#{message}\""
+    else
+      notify(message)
+    end
   else
     $logger.info 'No new Ruby releases'
   end

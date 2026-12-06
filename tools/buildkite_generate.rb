@@ -28,6 +28,7 @@ def buildkite_push(ruby_versions)
   <<-RUBY
   - label: "Build & Push"
     command: ruby tools/build.rb build push
+    key: "build-push"
     depends_on:
 #{depends_on_keys}
     if: build.tag != null
@@ -38,6 +39,13 @@ def buildkite_push(ruby_versions)
       - docker-login#v3.1.0:
           username: grubautomated
           password-env: GRUBAUTOMATED_DOCKER_LOGIN_PASSWORD
+
+  - label: "Notify release"
+    command: ruby tools/notify_release.rb
+    depends_on: "build-push"
+    if: build.tag != null
+    priority: #{PRIORITY}
+    soft_fail: true
   RUBY
 end
 

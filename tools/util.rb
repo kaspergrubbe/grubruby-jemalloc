@@ -1,3 +1,7 @@
+require 'json'
+require 'net/http'
+require 'open3'
+
 def debug?
   !ENV['DEBUG'].nil?
 end
@@ -75,3 +79,17 @@ class PutsLogger
   end
 end
 $logger = PutsLogger.new
+
+# Sends a Telegram message through the notifier on the Buildkite agent. Best effort: it does nothing
+# without TELEGRAM_NOTIFIER_URL, and it never raises or waits long, so it can't fail or hold up a build.
+def notify(text)
+  url = ENV['TELEGRAM_NOTIFIER_URL'].to_s
+  return if url.empty?
+
+  uri = URI(url)
+  Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == 'https', open_timeout: 2, read_timeout: 5, write_timeout: 5) do |http|
+    http.post(uri.path, JSON.generate(source: 'grubruby', text: text), 'Content-Type' => 'application/json')
+  end
+rescue StandardError => e
+  $logger.debug "notify failed: #{e.class}: #{e.message}" if debug?
+end
