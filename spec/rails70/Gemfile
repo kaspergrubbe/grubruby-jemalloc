@@ -40,9 +40,11 @@ gem 'pg'
 
 gem 'base64'
 gem 'bigdecimal'
+gem 'json', '~> 2.0' # Rails 7.0 does not work with json 3, which Ruby 4.1 ships
 gem 'logger'
 gem 'mutex_m'
 gem 'ostruct'
+gem 'tsort'
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem 'tzinfo-data', platforms: %i[mingw mswin x64_mingw jruby]
