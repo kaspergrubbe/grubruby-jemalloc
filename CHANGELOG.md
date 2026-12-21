@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- Added `ruby-4.1/Dockerfile`, so Ruby 4.1.0 is picked up and released automatically once it is out.
+
 ### Changed
 - Updated Bundler to `4.1.2` (from `4.0.21`), https://github.com/ruby/rubygems/blob/v4.1.2/CHANGELOG.md
 - Updated Rubygems to `4.1.2` (from `4.0.21`), https://github.com/ruby/rubygems/blob/v4.1.2/CHANGELOG.md
