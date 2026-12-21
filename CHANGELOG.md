@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - Updated Bundler to `4.1.2` (from `4.0.21`), https://github.com/ruby/rubygems/blob/v4.1.2/CHANGELOG.md
+- Updated Rubygems to `4.1.2` (from `4.0.21`), https://github.com/ruby/rubygems/blob/v4.1.2/CHANGELOG.md
 
 ## [9051] 2026-11-19
 
