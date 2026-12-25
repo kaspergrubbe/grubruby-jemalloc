@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Added Ruby 4.1.0
 - Added `ruby-4.1/Dockerfile`, so Ruby 4.1.0 is picked up and released automatically once it is out.
 
 ### Changed
