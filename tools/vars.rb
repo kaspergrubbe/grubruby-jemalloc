@@ -21,8 +21,8 @@ repo_owner  = 'kaspergrubbe'
 repo_name   = 'grubruby-jemalloc'
 env_version = ENV['VERSION'] || ENV['BUILDKITE_TAG']
 version     = env_version&.delete_prefix('v')&.to_i
-rubygems    = '4.1.2'
-bundler     = '4.1.2'
+rubygems    = '4.1.4'
+bundler     = '4.1.4'
 
 @grubruby = Grubruby.new(repo_owner, repo_name, version, rubygems, bundler)
 
